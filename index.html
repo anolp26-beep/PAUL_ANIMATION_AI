@@ -3,105 +3,116 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PAUL ANIMATION AI STUDIO</title>
+<title>PAUL ANIMATION AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101522;color:#f5f7ff;font-family:Arial,sans-serif}
-header{padding:24px 18px;background:#19243a;border-bottom:1px solid #34415c}
-h1{font-size:23px;margin:0 0 8px}
-header p{color:#b7c3d9;margin:0;font-size:13px}
-main{max-width:760px;margin:auto;padding:18px}
-.card{background:#1b263b;border:1px solid #35435d;border-radius:14px;padding:17px;margin-bottom:15px}
-h2{font-size:17px;margin:0 0 12px}
-label{display:block;margin:13px 0 7px;color:#dce5f5;font-size:14px}
-textarea,input,select{width:100%;padding:13px;border-radius:9px;border:1px solid #465775;background:#101a2c;color:white;font-size:15px}
-textarea{min-height:110px;resize:vertical}
-button{width:100%;padding:14px;border:0;border-radius:9px;background:#3478f6;color:white;font-size:15px;font-weight:bold;margin-top:13px}
-button:active{opacity:.8}
-.small{font-size:12px;color:#aab8d0;line-height:1.6}
-#output{white-space:pre-wrap;overflow-wrap:anywhere;background:#101a2c;padding:13px;border-radius:9px;font-size:13px;display:none}
-.status{color:#9fc5ff;font-size:13px;margin-top:12px}
-footer{text-align:center;color:#8391aa;padding:20px;font-size:12px}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif;padding:18px}
+.container{max-width:700px;margin:auto}
+h1{text-align:center;color:#ffd166}
+.sub{text-align:center;color:#cbd5e1}
+.card{background:#1e293b;padding:18px;border-radius:14px;margin-top:18px}
+label{display:block;margin:14px 0 7px}
+input,select,button{width:100%;padding:13px;border:0;border-radius:9px;font-size:16px}
+input,select{background:#334155;color:white}
+button{background:#f59e0b;color:#111827;font-weight:bold;margin-top:18px}
+button:disabled{opacity:.5}
+#result{white-space:pre-wrap;line-height:1.8;background:#0f172a;padding:14px;border-radius:10px;margin-top:15px;min-height:80px}
+.small{color:#94a3b8;font-size:13px}
 </style>
 </head>
 <body>
-<header>
+<div class="container">
 <h1>🎬 PAUL ANIMATION AI</h1>
-<p>Bangla 2D Cartoon Story Production Studio</p>
-</header>
-<main>
+<p class="sub">বাংলা আঞ্চলিক গল্প ও কার্টুন তৈরির স্টুডিও</p>
+
 <div class="card">
-<h2>📖 নতুন গল্পের প্রজেক্ট</h2>
-<label>গল্পের বিষয় বা নাম লিখুন</label>
-<textarea id="topic" placeholder="যেমন: মায়ের শেষ চিঠি, গ্রামের রহস্য, বাবার স্বপ্ন..."></textarea>
-<label>ভিডিওর দৈর্ঘ্য</label>
+<label>গল্পের বিষয় লিখুন</label>
+<input id="topic" placeholder="যেমন: এক গরীব বাবার শেষ স্বপ্ন">
+
+<label>গল্পের দৈর্ঘ্য</label>
 <select id="duration">
-<option>৫ মিনিট</option>
-<option>৮ মিনিট</option>
+<option>৩ মিনিট</option>
+<option selected>৫ মিনিট</option>
 <option>১০ মিনিট</option>
 <option>১৫ মিনিট</option>
 <option>২০ মিনিট</option>
 </select>
+
 <label>গল্পের ধরন</label>
 <select id="style">
 <option>ইমোশনাল ও পারিবারিক</option>
-<option>গ্রামের গল্প</option>
-<option>ভৌতিক ও রহস্য</option>
-<option>কমেডি</option>
+<option>ভৌতিক ও রহস্যময়</option>
+<option>গ্রামবাংলার জীবন</option>
+<option>হাসির ও মজার</option>
 <option>শিক্ষামূলক</option>
-<option>অ্যাকশন ও অ্যাডভেঞ্চার</option>
+<option>রিলেশনশিপ ও সামাজিক</option>
+<option>ইসলামিক ও নৈতিক</option>
 </select>
-<button onclick="makeBrief()">প্রজেক্ট তৈরি করুন</button>
-<p class="status" id="status"></p>
+
+<button id="generate" onclick="generateStory()">গল্প তৈরি করুন</button>
+<p class="small" id="status"></p>
 </div>
+
 <div class="card">
-<h2>⚙️ প্রোডাকশন মডিউল</h2>
-<p>১. AI Story Writer — পরবর্তী ধাপে যুক্ত হবে</p>
-<p>২. Character Creator — পরবর্তী ধাপে যুক্ত হবে</p>
-<p>৩. Bangla Voice Generator — পরবর্তী ধাপে যুক্ত হবে</p>
-<p>৪. SRT Subtitle Generator — পরবর্তী ধাপে যুক্ত হবে</p>
-<p>৫. 2D Animation Engine — পরবর্তী ধাপে যুক্ত হবে</p>
-<p>৬. MP4 Video Export — পরবর্তী ধাপে যুক্ত হবে</p>
-<p class="small">এটি প্রাথমিক ড্যাশবোর্ড। AI উৎপাদন সুবিধাগুলো পরবর্তী ধাপে সংযুক্ত করা হবে।</p>
+<h3>📖 তৈরি হওয়া গল্প</h3>
+<div id="result">এখানে তোমার তৈরি হওয়া গল্প দেখা যাবে।</div>
+<button onclick="copyStory()">গল্প কপি করুন</button>
 </div>
-<div class="card">
-<h2>📋 প্রজেক্ট নির্দেশনা</h2>
-<div id="output"></div>
-<button id="copy" style="display:none" onclick="copyBrief()">নির্দেশনা কপি করুন</button>
+
+<p class="small">PAUL ANIMATION AI © 2026</p>
 </div>
-</main>
-<footer>PAUL ANIMATION AI STUDIO</footer>
+
 <script>
-let brief="";
-function makeBrief(){
-const topic=document.getElementById("topic").value.trim();
-if(!topic){document.getElementById("status").textContent="আগে গল্পের বিষয় লিখুন।";return;}
-brief=`PAUL ANIMATION-এর জন্য একটি সম্পূর্ণ বাংলা 2D কার্টুন ভিডিও তৈরি করো।
+async function generateStory(){
+ const topic=document.getElementById("topic").value.trim();
+ const duration=document.getElementById("duration").value;
+ const style=document.getElementById("style").value;
+ const result=document.getElementById("result");
+ const status=document.getElementById("status");
+ const button=document.getElementById("generate");
 
-গল্পের বিষয়: ${topic}
-ভিডিওর দৈর্ঘ্য: ${document.getElementById("duration").value}
-গল্পের ধরন: ${document.getElementById("style").value}
+ if(!topic){alert("আগে গল্পের বিষয় লিখুন।");return;}
 
-নির্দেশনা:
-- প্রথমেই আকর্ষণীয় হুক দাও।
-- সম্পূর্ণ মৌলিক বাংলা গল্প লেখো।
-- চরিত্রগুলোর চেহারা ও পোশাক সব দৃশ্যে একই রাখো।
-- দৃশ্য অনুযায়ী সংলাপ ও ভয়েসওভার তৈরি করো।
-- প্রতিটি দৃশ্যের জন্য 2D অ্যানিমেশন নির্দেশনা দাও।
-- বাংলা সাবটাইটেলের জন্য SRT তৈরি করো।
-- YouTube-এর জন্য থাম্বনেইল ও SEO মেটাডেটা প্রস্তুত করো।`;
-document.getElementById("output").style.display="block";
-document.getElementById("output").textContent=brief;
-document.getElementById("copy").style.display="block";
-document.getElementById("status").textContent="প্রজেক্টের নির্দেশনা তৈরি হয়েছে।";
+ button.disabled=true;
+ button.innerText="গল্প তৈরি হচ্ছে...";
+ status.innerText="Gemini AI কাজ করছে। একটু অপেক্ষা করুন...";
+ result.innerText="তোমার গল্প তৈরি হচ্ছে...";
+
+ try{
+  const response=await fetch(
+   "https://paul-animation-ai.anolp26.workers.dev",
+   {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({topic,duration,style})
+   }
+  );
+
+  const data=await response.json();
+
+  if(!response.ok || !data.success){
+   throw new Error(data.error || "গল্প তৈরি করা যায়নি।");
+  }
+
+  result.innerText=data.story;
+  status.innerText="গল্প সফলভাবে তৈরি হয়েছে!";
+ }catch(error){
+  result.innerText="সমস্যা হয়েছে: "+error.message;
+  status.innerText="আবার চেষ্টা করুন।";
+ }finally{
+  button.disabled=false;
+  button.innerText="গল্প তৈরি করুন";
+ }
 }
-function copyBrief(){
-if(!brief)return;
-navigator.clipboard.writeText(brief).then(()=>{
-document.getElementById("status").textContent="নির্দেশনা কপি হয়েছে!";
-}).catch(()=>{
-document.getElementById("status").textContent="কপি করতে নির্দেশনাটি চেপে ধরে Copy নির্বাচন করুন।";
-});
+
+function copyStory(){
+ const story=document.getElementById("result").innerText;
+ if(!story){return;}
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(story).then(()=>alert("গল্প কপি হয়েছে!"));
+ }else{
+  alert("এই ব্রাউজারে কপি করা যাচ্ছে না।");
+ }
 }
 </script>
 </body>
