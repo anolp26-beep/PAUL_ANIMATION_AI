@@ -2,159 +2,329 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PAUL ANIMATION AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif;padding:18px}
-.container{max-width:700px;margin:auto}
-h1{text-align:center;color:#ffd166}
-.sub{text-align:center;color:#cbd5e1}
-.card{background:#1e293b;padding:18px;border-radius:14px;margin-top:18px}
-label{display:block;margin:14px 0 7px}
-input,select,button{width:100%;padding:13px;border:0;border-radius:9px;font-size:16px}
-input,select{background:#334155;color:white}
-button{background:#f59e0b;color:#111827;font-weight:bold;margin-top:18px}
-button:disabled{opacity:.5}
-#result{white-space:pre-wrap;line-height:1.8;background:#0f172a;padding:14px;border-radius:10px;margin-top:15px;min-height:80px;overflow-wrap:anywhere}
-.small{color:#94a3b8;font-size:13px}
+body{margin:0;background:#101522;color:#f3f5fa;font-family:Arial,sans-serif;padding:16px}
+main{max-width:850px;margin:auto}
+h1{text-align:center;color:#8fc7ff;margin-bottom:5px}
+.sub{text-align:center;color:#aab4c8;margin-bottom:22px}
+.card{background:#1b2435;border:1px solid #344159;border-radius:13px;padding:16px;margin:14px 0}
+h2{font-size:19px;color:#9bcfff;margin-top:0}
+label{display:block;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #47536a;background:#101a2a;color:white;font-size:15px}
+textarea{min-height:150px;resize:vertical;line-height:1.6}
+button{border:0;border-radius:8px;padding:12px 15px;background:#287bd7;color:white;font-weight:bold;font-size:14px;margin:7px 5px 0 0;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.secondary{background:#48566e}
+.green{background:#168b65}
+.output{margin-top:12px}
+.status{color:#a9caff;white-space:pre-wrap;line-height:1.5}
+.small{font-size:12px;color:#aab4c8;line-height:1.6}
+#thumb{width:100%;max-width:500px;display:block;margin-top:12px;border-radius:8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:550px){.row{grid-template-columns:1fr}body{padding:10px}}
 </style>
 </head>
 <body>
-<div class="container">
-
-<h1>🎬 PAUL ANIMATION AI</h1>
-<p class="sub">বাংলা গল্প ও 2D কার্টুন তৈরির স্টুডিও</p>
+<main>
+<h1>PAUL ANIMATION AI</h1>
+<div class="sub">Your Bengali Story & YouTube Creation Assistant</div>
 
 <div class="card">
+<h2>গল্প তৈরির সেটিংস</h2>
 
-<label>গল্পের বিষয় লিখুন</label>
-<input id="topic" placeholder="যেমন: এক গরিব বাবার শেষ স্বপ্ন">
+<label>গল্পের বিষয় / Topic</label>
+<input id="topic" placeholder="যেমন: হাসপাতালের ৭ নম্বর বেড">
 
-<label>গল্পের ভাষা নির্বাচন করুন</label>
+<div class="row">
+<div>
+<label>ভাষা</label>
 <select id="language">
-<option value="আঞ্চলিক বাংলা">আঞ্চলিক বাংলা</option>
-<option value="সাধারণ বাংলা">সাধারণ বাংলা</option>
+<option>আঞ্চলিক বাংলা</option>
+<option>প্রমিত বাংলা</option>
+<option>সহজ বাংলা</option>
 </select>
-
-<label>গল্পের দৈর্ঘ্য</label>
+</div>
+<div>
+<label>ভিডিও দৈর্ঘ্য</label>
 <select id="duration">
-<option>৩ মিনিট</option>
-<option selected>৫ মিনিট</option>
-<option>১০ মিনিট</option>
-<option>১৫ মিনিট</option>
-<option>২০ মিনিট</option>
+<option value="1">১ মিনিট</option>
+<option value="3">৩ মিনিট</option>
+<option value="5" selected>৫ মিনিট</option>
+<option value="7">৭ মিনিট</option>
+<option value="10">১০ মিনিট</option>
+<option value="15">১৫ মিনিট</option>
+<option value="20">২০ মিনিট</option>
+<option value="30">৩০ মিনিট</option>
 </select>
+</div>
+</div>
 
-<label>গল্পের ধরন</label>
+<label>অ্যানিমেশন স্টাইল</label>
 <select id="style">
-<option>ইমোশনাল ও পারিবারিক</option>
-<option>ভৌতিক ও রহস্যময়</option>
-<option>গ্রামবাংলার জীবন</option>
-<option>হাসির ও মজার</option>
-<option>শিক্ষামূলক</option>
-<option>রিলেশনশিপ ও সামাজিক</option>
-<option>ইসলামিক ও নৈতিক</option>
-<option>অ্যাডভেঞ্চার ও রোমাঞ্চকর</option>
+<option>2D Cartoon</option>
+<option>3D Cartoon</option>
+<option>2D & 3D Mixed</option>
 </select>
 
-<button id="generate" onclick="generateStory()">
-গল্প তৈরি করুন
-</button>
-
-<p class="small" id="status"></p>
-
+<div class="output">
+<button onclick="generate('story','storyOut')">গল্প তৈরি</button>
+<button onclick="generate('hook','hookOut')">Hook তৈরি</button>
+<button onclick="generate('characters','characterOut')">চরিত্র তৈরি</button>
+<button onclick="generate('scenes','sceneOut')">দৃশ্য তৈরি</button>
+</div>
 </div>
 
 <div class="card">
-<h3>📖 তৈরি হওয়া গল্প</h3>
-<div id="result">এখানে তোমার তৈরি গল্প দেখা যাবে।</div>
-<button onclick="copyStory()">গল্প কপি করুন</button>
+<h2>১. সম্পূর্ণ গল্প</h2>
+<textarea id="storyOut" placeholder="এখানে গল্প আসবে..."></textarea>
+<button class="secondary" onclick="copyText('storyOut')">কপি করুন</button>
 </div>
 
-<p class="small">PAUL ANIMATION AI © 2026</p>
-
+<div class="card">
+<h2>২. Hook</h2>
+<textarea id="hookOut" placeholder="এখানে Hook আসবে..."></textarea>
+<button class="secondary" onclick="copyText('hookOut')">কপি করুন</button>
 </div>
+
+<div class="card">
+<h2>৩. Character Bible</h2>
+<textarea id="characterOut" placeholder="এখানে চরিত্রের বিবরণ আসবে..."></textarea>
+<button class="secondary" onclick="copyText('characterOut')">কপি করুন</button>
+</div>
+
+<div class="card">
+<h2>৪. Scene Breakdown</h2>
+<textarea id="sceneOut" placeholder="এখানে দৃশ্যের বিবরণ আসবে..."></textarea>
+<button class="secondary" onclick="copyText('sceneOut')">কপি করুন</button>
+</div>
+
+<div class="card">
+<h2>৫. YouTube Channel Analysis</h2>
+<p class="small">তোমার নিজের YouTube চ্যানেলের প্রকাশ্য তথ্য ও সাম্প্রতিক ভিডিও বিশ্লেষণ করো।</p>
+<input id="channelUrl" placeholder="YouTube Channel URL অথবা @Handle">
+<button onclick="analyze('channel_analysis','channelOut')">চ্যানেল বিশ্লেষণ করো</button>
+<textarea class="output" id="channelOut" placeholder="চ্যানেল বিশ্লেষণ এখানে আসবে..."></textarea>
+<button class="secondary" onclick="copyText('channelOut')">কপি করুন</button>
+</div>
+
+<div class="card">
+<h2>৬. Viral Niche Finder</h2>
+<p class="small">চ্যানেলের সঙ্গে মানানসই সম্ভাবনাময় বিষয়, কনটেন্ট আইডিয়া ও প্রতিযোগিতার আনুমানিক ধারণা পাবে।</p>
+<button class="green" onclick="analyze('viral_niches','nicheOut')">ভাইরাল Niche খুঁজুন</button>
+<textarea class="output" id="nicheOut" placeholder="Niche Research এখানে আসবে..."></textarea>
+<button class="secondary" onclick="copyText('nicheOut')">কপি করুন</button>
+</div>
+
+<div class="card">
+<h2>৭. SRT Subtitle Generator</h2>
+<p class="small">গল্পের লেখা থেকে আনুমানিক সময় ধরে SRT তৈরি করবে। এটি অডিওর সঙ্গে স্বয়ংক্রিয়ভাবে Sync করা নয়।</p>
+<textarea id="srtInput" placeholder="এখানে সম্পূর্ণ গল্প পেস্ট করো..."></textarea>
+<label>প্রতি মিনিটে কথার গতি (শব্দ)</label>
+<input type="number" id="wpm" value="130" min="60" max="220">
+<button onclick="makeSrt()">SRT তৈরি করুন</button>
+<textarea id="srtOut" placeholder="SRT এখানে আসবে..."></textarea>
+<button class="secondary" onclick="copyText('srtOut')">SRT কপি</button>
+<button class="green" onclick="downloadSrt()">SRT ডাউনলোড</button>
+</div>
+
+<div class="card">
+<h2>৮. Thumbnail Designer</h2>
+<label>Thumbnail-এর লেখা</label>
+<input id="thumbText" placeholder="যেমন: শেষ রাতের রহস্য">
+<label>Background Color</label>
+<select id="thumbColor">
+<option value="#172b50">Dark Blue</option>
+<option value="#541d27">Dark Red</option>
+<option value="#173d31">Dark Green</option>
+<option value="#38204f">Purple</option>
+<option value="#171717">Black</option>
+</select>
+<button onclick="makeThumb()">Thumbnail তৈরি করুন</button>
+<canvas id="canvas" width="1280" height="720" style="display:none"></canvas>
+<img id="thumb" alt="Thumbnail preview" style="display:none">
+<button class="green" onclick="downloadThumb()">Thumbnail ডাউনলোড</button>
+<p class="small">এটি লেখা ও রঙ দিয়ে তৈরি ডিজাইন; AI-generated ছবি নয়।</p>
+</div>
+
+<div class="card">
+<h2>৯. Voice & Video</h2>
+<p class="small">AI Voice Generation এবং MP4 Rendering এখনো যুক্ত হয়নি। এই বাটনগুলো ভবিষ্যতের ফিচার হিসেবে রাখা হয়েছে।</p>
+<button disabled>Voice Generation (Coming Soon)</button>
+<button disabled>MP4 Video Rendering (Coming Soon)</button>
+</div>
+
+<div class="card">
+<h2>সিস্টেম স্ট্যাটাস</h2>
+<div id="status" class="status">সার্ভারের সঙ্গে সংযোগ পরীক্ষা করা হচ্ছে...</div>
+<button class="secondary" onclick="checkServer()">সার্ভার পরীক্ষা</button>
+</div>
+</main>
 
 <script>
-async function generateStory(){
+const API = "https://paul-animation-ai.anolp26.workers.dev";
 
-const topic=document.getElementById("topic").value.trim();
-const language=document.getElementById("language").value;
-const duration=document.getElementById("duration").value;
-const style=document.getElementById("style").value;
-
-const result=document.getElementById("result");
-const status=document.getElementById("status");
-const button=document.getElementById("generate");
-
-if(!topic){
-alert("আগে গল্পের বিষয় লিখুন।");
-return;
+async function checkServer(){
+ const el=document.getElementById("status");
+ el.textContent="সংযোগ পরীক্ষা চলছে...";
+ try{
+  const r=await fetch(API);
+  const d=await r.json();
+  el.textContent=d.ok
+   ?"সার্ভার সংযুক্ত। PAUL ANIMATION AI প্রস্তুত।"
+   :"সার্ভারের উত্তর: "+JSON.stringify(d);
+ }catch(e){
+  el.textContent="সংযোগ ব্যর্থ: "+e.message;
+ }
 }
 
-button.disabled=true;
-button.innerText="গল্প তৈরি হচ্ছে...";
-status.innerText="Gemini AI কাজ করছে। একটু অপেক্ষা করুন...";
-result.innerText="তোমার গল্প তৈরি হচ্ছে...";
-
-try{
-
-const response=await fetch(
-"https://paul-animation-ai.anolp26.workers.dev",
-{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({
-topic:topic,
-language:language,
-duration:duration,
-style:style
-})
-}
-);
-
-const data=await response.json();
-
-if(!response.ok || !data.success){
-throw new Error(data.error || "গল্প তৈরি করা যায়নি।");
+async function callAPI(payload){
+ const r=await fetch(API,{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify(payload)
+ });
+ const d=await r.json();
+ if(!r.ok || !d.ok) throw new Error(d.error || "অনুরোধ ব্যর্থ");
+ return d;
 }
 
-result.innerText=data.story;
-status.innerText="গল্প সফলভাবে তৈরি হয়েছে!";
-
-}catch(error){
-
-result.innerText="সমস্যা হয়েছে: "+error.message;
-status.innerText="আবার চেষ্টা করুন।";
-
-}finally{
-
-button.disabled=false;
-button.innerText="গল্প তৈরি করুন";
-
-}
-}
-
-function copyStory(){
-
-const story=document.getElementById("result").innerText;
-
-if(!story || story==="এখানে তোমার তৈরি গল্প দেখা যাবে।"){
-alert("আগে একটি গল্প তৈরি করুন।");
-return;
+async function generate(action,target){
+ const topic=document.getElementById("topic").value.trim();
+ if(!topic){alert("প্রথমে গল্পের বিষয় লিখুন।");return;}
+ const out=document.getElementById(target);
+ out.value="তৈরি হচ্ছে... অপেক্ষা করুন।";
+ try{
+  const d=await callAPI({
+   action,
+   topic,
+   language:document.getElementById("language").value,
+   duration:document.getElementById("duration").value,
+   style:document.getElementById("style").value
+  });
+  out.value=d.result;
+ }catch(e){
+  out.value="সমস্যা হয়েছে: "+e.message;
+ }
 }
 
-if(navigator.clipboard){
-navigator.clipboard.writeText(story)
-.then(()=>alert("গল্প কপি হয়েছে!"))
-.catch(()=>alert("কপি করা যায়নি।"));
-}else{
-alert("এই ব্রাউজারে কপি করা যাচ্ছে না।");
+async function analyze(action,target){
+ const channel=document.getElementById("channelUrl").value.trim();
+ if(!channel){alert("প্রথমে YouTube Channel URL অথবা @Handle দিন।");return;}
+ const out=document.getElementById(target);
+ out.value="YouTube-এর তথ্য সংগ্রহ ও বিশ্লেষণ চলছে...";
+ try{
+  const d=await callAPI({
+   action,
+   channelUrl:channel
+  });
+  out.value=d.result;
+ }catch(e){
+  out.value="সমস্যা হয়েছে: "+e.message;
+ }
 }
 
+async function copyText(id){
+ const el=document.getElementById(id);
+ if(!el.value.trim()){alert("কপি করার মতো লেখা নেই।");return;}
+ try{
+  await navigator.clipboard.writeText(el.value);
+  alert("কপি হয়েছে!");
+ }catch(e){
+  el.select();
+  document.execCommand("copy");
+  alert("কপি হয়েছে!");
+ }
 }
+
+function makeSrt(){
+ const text=document.getElementById("srtInput").value.trim();
+ const wpm=Math.max(60,Number(document.getElementById("wpm").value)||130);
+ if(!text){alert("প্রথমে গল্প পেস্ট করুন।");return;}
+
+ const words=text.split(/\s+/);
+ const chunks=[];
+ const size=12;
+ for(let i=0;i<words.length;i+=size){
+  chunks.push(words.slice(i,i+size).join(" "));
+ }
+ const secondsPerChunk=(60/wpm)*size;
+ function time(s){
+  const ms=Math.round(s*1000);
+  const h=Math.floor(ms/3600000);
+  const m=Math.floor((ms%3600000)/60000);
+  const sec=Math.floor((ms%60000)/1000);
+  const milli=ms%1000;
+  return String(h).padStart(2,"0")+":"+
+   String(m).padStart(2,"0")+":"+
+   String(sec).padStart(2,"0")+","+
+   String(milli).padStart(3,"0");
+ }
+ let output="";
+ chunks.forEach((c,i)=>{
+  const start=i*secondsPerChunk;
+  const end=(i+1)*secondsPerChunk;
+  output+=(i+1)+"\n"+time(start)+" --> "+time(end)+"\n"+c+"\n\n";
+ });
+ document.getElementById("srtOut").value=output;
+}
+
+function downloadSrt(){
+ const value=document.getElementById("srtOut").value;
+ if(!value){alert("আগে SRT তৈরি করুন।");return;}
+ const blob=new Blob([value],{type:"text/plain;charset=utf-8"});
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download="paul-animation-subtitles.srt";
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+
+function makeThumb(){
+ const canvas=document.getElementById("canvas");
+ const ctx=canvas.getContext("2d");
+ const bg=document.getElementById("thumbColor").value;
+ const title=document.getElementById("thumbText").value.trim()||"PAUL ANIMATION";
+ ctx.fillStyle=bg;
+ ctx.fillRect(0,0,1280,720);
+ const gradient=ctx.createLinearGradient(0,0,1280,720);
+ gradient.addColorStop(0,"rgba(0,0,0,.05)");
+ gradient.addColorStop(1,"rgba(0,0,0,.65)");
+ ctx.fillStyle=gradient;
+ ctx.fillRect(0,0,1280,720);
+ ctx.textAlign="center";
+ ctx.textBaseline="middle";
+ let fontSize=110;
+ ctx.font="bold "+fontSize+"px Arial";
+ while(ctx.measureText(title).width>1120 && fontSize>40){
+  fontSize-=5;
+  ctx.font="bold "+fontSize+"px Arial";
+ }
+ ctx.lineWidth=10;
+ ctx.strokeStyle="#111111";
+ ctx.strokeText(title,640,350);
+ ctx.fillStyle="#ffffff";
+ ctx.fillText(title,640,350);
+ ctx.font="bold 38px Arial";
+ ctx.fillStyle="#9fd3ff";
+ ctx.fillText("PAUL ANIMATION",640,625);
+ const img=document.getElementById("thumb");
+ img.src=canvas.toDataURL("image/png");
+ img.style.display="block";
+}
+
+function downloadThumb(){
+ const canvas=document.getElementById("canvas");
+ if(!canvas.toDataURL){return;}
+ const a=document.createElement("a");
+ a.href=canvas.toDataURL("image/png");
+ a.download="paul-animation-thumbnail.png";
+ a.click();
+}
+
+checkServer();
 </script>
-
 </body>
 </html>
